@@ -13,12 +13,15 @@ input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card
 button{width:auto;cursor:pointer}.main{background:var(--acc);color:var(--on);width:100%}
 .stack{display:grid;gap:8px;margin:12px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 article{display:flex;gap:12px;background:var(--card);border-radius:10px;padding:12px;margin:8px 0}
+.photos{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow-y:auto;flex:none}#vignettes img{width:64px;height:90px;object-fit:cover}
 article img,.ph{width:72px;height:104px;object-fit:cover;border-radius:6px;flex:none;background:#8883}
 article p{margin:2px 0;font-size:.9rem}dialog{background:var(--bg);color:var(--ink);border:0;border-radius:12px;width:min(34rem,94vw)}
 label{font-size:.85rem}
 </style></head><body><main>
 <h1>Ma Cave</h1><p id="total"></p>
 <div class="stack">
+<select id="cave" aria-label="Choisir une cave"></select>
+<div class="row"><button id="addcave">Nouvelle cave</button><button id="rencave">Renommer la cave</button></div>
 <button class="main" id="new">Ajouter un vin</button>
 <select id="plat" aria-label="Accord mets et vins"></select>
 <input id="q" placeholder="Rechercher un vin ou un accord" aria-label="Rechercher">
@@ -27,17 +30,22 @@ label{font-size:.85rem}
 <div class="row"><button id="exp">Sauvegarder</button><label>Restaurer <input type="file" id="imp" accept=".json,application/json"></label></div>
 </main>
 <dialog id="dlg"><form id="f" class="stack">
-<label>Photo<input type="file" id="photo" accept="image/*"></label>
+<label>Photos (vous pouvez en ajouter plusieurs)<input type="file" id="photo" accept="image/*" multiple></label>
+<div class="row" id="vignettes"></div>
+<label>Cave<select name="cave"></select></label>
 <input name="nom" placeholder="Nom / domaine" required>
 <select name="couleur"><option>Rouge</option><option>Blanc</option><option>Rosé</option><option>Effervescent</option><option>Liquoreux</option></select>
-<input name="region" placeholder="Région / appellation">
+<input name="region" placeholder="Région">
+<input name="appellation" placeholder="Appellation">
+<input name="cepages" placeholder="Cépages (ex. merlot, cabernet franc)">
 <input name="millesime" type="number" inputmode="numeric" placeholder="Millésime">
 <label>Quantité<input name="qte" type="number" min="0" value="1"></label>
 <input name="debut" type="number" placeholder="Apogée : à partir de (année)">
 <input name="fin" type="number" placeholder="À boire avant (année)">
 <input name="lieu" placeholder="Emplacement">
 <textarea name="accords" placeholder="Mes accords (ex. magret, comté)"></textarea>
-<button class="main">Enregistrer</button>
+<textarea name="commentaire" rows="4" placeholder="Commentaire libre"></textarea>
+<button class="main" id="ok">Enregistrer</button>
 <div class="row"><button type="button" id="cancel">Annuler</button><button type="button" id="del">Supprimer</button></div>
 </form></dialog>
 <script src="app.js"></script></body></html>
